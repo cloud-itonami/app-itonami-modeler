@@ -17,30 +17,39 @@ import type {
 
 export namespace RenderPipeline {
   export type PropertyKeys =
-    | 'backend'
+    | 'canonicalTargetId'
+    | 'configuredAt'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'firstSubmissionMs'
     | 'governanceStatus'
-    | 'instanceCount'
+    | 'ontologyVerificationState'
     | 'p95SubmitMs'
-    | 'residentTriangles'
+    | 'pipelineName'
+    | 'repositoryAnchorId'
     | 'updatedAt'
+    | 'usesInstanceBuffer'
     | 'validationDigest';
 
   export interface Links {
-    readonly parentProject: $SingleLinkAccessor<ModelingProject>;
+    readonly servedProjects: ModelingProject.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'Backend'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly backend: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConfiguredAt'
+     */
+    readonly configuredAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -80,9 +89,9 @@ export namespace RenderPipeline {
     /**
      *   property status: active
      *
-     *   display name: 'InstanceCount'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly instanceCount: $PropType['integer'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -92,15 +101,27 @@ export namespace RenderPipeline {
     /**
      *   property status: active
      *
-     *   display name: 'ResidentTriangles'
+     *   display name: 'PipelineName'
      */
-    readonly residentTriangles: $PropType['integer'] | undefined;
+    readonly pipelineName: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'UpdatedAt'
      */
     readonly updatedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'UsesInstanceBuffer'
+     */
+    readonly usesInstanceBuffer: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +158,7 @@ export interface RenderPipeline extends $ObjectTypeDefinition {
     strictProps: RenderPipeline.StrictProps;
     requiredProps: 'entityId';
     apiName: 'RenderPipeline';
-    description: 'A rendering pipeline configuration targeting WebGPU-first with WebGL2 fallback, including performance metrics and draw-call strategy.';
+    description: 'Configuration for the WebGPU-first / WebGL2-fallback rendering pipeline, including draw-call strategy and performance metrics.';
     displayName: 'Render Pipeline';
     icon: {
       type: 'blueprint';
@@ -146,13 +167,13 @@ export interface RenderPipeline extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      parentProject: $ObjectMetadata.Link<ModelingProject, false>;
+      servedProjects: $ObjectMetadata.Link<ModelingProject, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -161,9 +182,15 @@ export interface RenderPipeline extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Backend'
+       *   display name: 'CanonicalTargetId'
        */
-      backend: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConfiguredAt'
+       */
+      configuredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,9 +230,9 @@ export interface RenderPipeline extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'InstanceCount'
+       *   display name: 'OntologyVerificationState'
        */
-      instanceCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -215,15 +242,27 @@ export interface RenderPipeline extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ResidentTriangles'
+       *   display name: 'PipelineName'
        */
-      residentTriangles: $PropertyDef<'integer', 'nullable', 'single'>;
+      pipelineName: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'UpdatedAt'
        */
       updatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'UsesInstanceBuffer'
+       */
+      usesInstanceBuffer: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *

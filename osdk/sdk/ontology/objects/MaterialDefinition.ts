@@ -17,23 +17,32 @@ import type {
 
 export namespace MaterialDefinition {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'imageUri'
-    | 'isProcedural'
+    | 'isNonDestructive'
     | 'materialName'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'roughness'
     | 'updatedAt'
-    | 'uvChannel'
+    | 'uvMapUri'
     | 'validationDigest';
 
   export interface Links {
-    readonly parentMesh: $SingleLinkAccessor<MeshAsset>;
+    readonly appliedMeshAssets: MeshAsset.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -67,15 +76,9 @@ export namespace MaterialDefinition {
     /**
      *   property status: active
      *
-     *   display name: 'ImageUri'
+     *   display name: 'IsNonDestructive'
      */
-    readonly imageUri: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'IsProcedural'
-     */
-    readonly isProcedural: $PropType['boolean'] | undefined;
+    readonly isNonDestructive: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -85,15 +88,33 @@ export namespace MaterialDefinition {
     /**
      *   property status: active
      *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'Roughness'
+     */
+    readonly roughness: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'UpdatedAt'
      */
     readonly updatedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'UvChannel'
+     *   display name: 'UvMapUri'
      */
-    readonly uvChannel: $PropType['integer'] | undefined;
+    readonly uvMapUri: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +151,7 @@ export interface MaterialDefinition extends $ObjectTypeDefinition {
     strictProps: MaterialDefinition.StrictProps;
     requiredProps: 'entityId';
     apiName: 'MaterialDefinition';
-    description: 'A UV/image material definition applied to mesh assets, including texture mapping and shader parameters.';
+    description: 'UV/image material definition used in the rendering pipeline, supporting non-destructive material application to mesh assets.';
     displayName: 'Material Definition';
     icon: {
       type: 'blueprint';
@@ -139,18 +160,24 @@ export interface MaterialDefinition extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      parentMesh: $ObjectMetadata.Link<MeshAsset, false>;
+      appliedMeshAssets: $ObjectMetadata.Link<MeshAsset, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -184,15 +211,9 @@ export interface MaterialDefinition extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ImageUri'
+       *   display name: 'IsNonDestructive'
        */
-      imageUri: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'IsProcedural'
-       */
-      isProcedural: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isNonDestructive: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -202,15 +223,33 @@ export interface MaterialDefinition extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'Roughness'
+       */
+      roughness: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'UpdatedAt'
        */
       updatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'UvChannel'
+       *   display name: 'UvMapUri'
        */
-      uvChannel: $PropertyDef<'integer', 'nullable', 'single'>;
+      uvMapUri: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

@@ -19,19 +19,22 @@ export namespace DocumentBundle {
   export type PropertyKeys =
     | 'bundleCid'
     | 'bundleSizeBytes'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isDeterministic'
+    | 'isArchived'
+    | 'ontologyVerificationState'
     | 'publishedAt'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest'
     | 'webStatus';
 
   export interface Links {
-    readonly parentProject: $SingleLinkAccessor<ModelingProject>;
+    readonly publishedProjects: ModelingProject.ObjectSet;
   }
 
   export interface Props {
@@ -47,6 +50,12 @@ export namespace DocumentBundle {
      *   display name: 'BundleSizeBytes'
      */
     readonly bundleSizeBytes: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -80,15 +89,27 @@ export namespace DocumentBundle {
     /**
      *   property status: active
      *
-     *   display name: 'IsDeterministic'
+     *   display name: 'IsArchived'
      */
-    readonly isDeterministic: $PropType['boolean'] | undefined;
+    readonly isArchived: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'PublishedAt'
      */
     readonly publishedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -106,7 +127,7 @@ export namespace DocumentBundle {
      *
      *   display name: 'WebStatus'
      */
-    readonly webStatus: $PropType['integer'] | undefined;
+    readonly webStatus: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -137,7 +158,7 @@ export interface DocumentBundle extends $ObjectTypeDefinition {
     strictProps: DocumentBundle.StrictProps;
     requiredProps: 'entityId';
     apiName: 'DocumentBundle';
-    description: 'A self-contained document bundle produced by the kotoba.app build system, published to IPFS with deterministic content-addressing.';
+    description: 'A published document bundle containing the self-contained HTML application, with IPFS content-addressing and archive status.';
     displayName: 'Document Bundle';
     icon: {
       type: 'blueprint';
@@ -146,13 +167,13 @@ export interface DocumentBundle extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      parentProject: $ObjectMetadata.Link<ModelingProject, false>;
+      publishedProjects: $ObjectMetadata.Link<ModelingProject, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -170,6 +191,12 @@ export interface DocumentBundle extends $ObjectTypeDefinition {
        *   display name: 'BundleSizeBytes'
        */
       bundleSizeBytes: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,15 +230,27 @@ export interface DocumentBundle extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsDeterministic'
+       *   display name: 'IsArchived'
        */
-      isDeterministic: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isArchived: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'PublishedAt'
        */
       publishedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -229,7 +268,7 @@ export interface DocumentBundle extends $ObjectTypeDefinition {
        *
        *   display name: 'WebStatus'
        */
-      webStatus: $PropertyDef<'integer', 'nullable', 'single'>;
+      webStatus: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.DocumentBundle';
     status: 'ACTIVE';

@@ -11,11 +11,17 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace configureRenderPipeline {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    backend: {
-      displayName: 'Backend';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
+    };
+    configuredAt: {
+      displayName: 'ConfiguredAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -53,11 +59,11 @@ export namespace configureRenderPipeline {
       nullable: false;
       type: 'string';
     };
-    instanceCount: {
-      displayName: 'InstanceCount';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'integer';
+      type: 'string';
     };
     p95SubmitMs: {
       displayName: 'P95SubmitMs';
@@ -65,17 +71,29 @@ export namespace configureRenderPipeline {
       nullable: false;
       type: 'double';
     };
-    residentTriangles: {
-      displayName: 'ResidentTriangles';
+    pipelineName: {
+      displayName: 'PipelineName';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
-      type: 'integer';
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
+    };
+    usesInstanceBuffer: {
+      displayName: 'UsesInstanceBuffer';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
     };
     validationDigest: {
       displayName: 'ValidationDigest';
@@ -86,10 +104,12 @@ export namespace configureRenderPipeline {
   };
 
   /**
-   * Set up a rendering pipeline with WebGPU-first or WebGL2-fallback backend and record performance metrics.
+   * Set up the WebGPU-first / WebGL2-fallback rendering pipeline with draw-call strategy and performance thresholds.
    */
   export interface Params {
-    readonly backend: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly configuredAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -103,13 +123,17 @@ export namespace configureRenderPipeline {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly instanceCount?: ActionParam.PrimitiveType<'integer'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly p95SubmitMs: ActionParam.PrimitiveType<'double'>;
 
-    readonly residentTriangles?: ActionParam.PrimitiveType<'integer'> | null;
+    readonly pipelineName: ActionParam.PrimitiveType<'string'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly usesInstanceBuffer?: ActionParam.PrimitiveType<'boolean'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
   }
@@ -117,7 +141,7 @@ export namespace configureRenderPipeline {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Set up a rendering pipeline with WebGPU-first or WebGL2-fallback backend and record performance metrics.
+     * Set up the WebGPU-first / WebGL2-fallback rendering pipeline with draw-call strategy and performance thresholds.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: configureRenderPipeline.Params,
@@ -132,29 +156,32 @@ export namespace configureRenderPipeline {
 }
 
 /**
- * Set up a rendering pipeline with WebGPU-first or WebGL2-fallback backend and record performance metrics.
+ * Set up the WebGPU-first / WebGL2-fallback rendering pipeline with draw-call strategy and performance thresholds.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} backend
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [configuredAt]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"double">} firstSubmissionMs
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"integer">} [instanceCount]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"double">} p95SubmitMs
- * @param {ActionParam.PrimitiveType<"integer">} [residentTriangles]
+ * @param {ActionParam.PrimitiveType<"string">} pipelineName
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
+ * @param {ActionParam.PrimitiveType<"boolean">} [usesInstanceBuffer]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface configureRenderPipeline extends ActionDefinition<configureRenderPipeline.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'configureRenderPipeline';
-    description: 'Set up a rendering pipeline with WebGPU-first or WebGL2-fallback backend and record performance metrics.';
+    description: 'Set up the WebGPU-first / WebGL2-fallback rendering pipeline with draw-call strategy and performance thresholds.';
     displayName: 'Configure Render Pipeline';
     modifiedEntities: {
       RenderPipeline: {

@@ -2,115 +2,141 @@
 ; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
 ; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
 
-(ontology cloud.itonami.polygonmodeler.ontology
+(ontology cloud.itonami.polygonmodeling.ontology
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "cloud-itonami/app-itonami-modeler")
-  (:iri-base "https://itonami.cloud/ns/polygon-modeler#")
+  (:iri-base "https://itonami.cloud/ns/polygon-modeling#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
-  (class :polygon-modeler/ModelingProject
+  (class :polygon-modeling/ModelingProject
     (:extends [:kotoba/Resource])
-    (:implements [:polygon-modeler/DomainGovernedArtifact])
-    (:primary-key :polygon-modeler/entityId)
-    (:required [:polygon-modeler/entityId :polygon-modeler/projectName :polygon-modeler/blueprintId :polygon-modeler/isicRev5Code :polygon-modeler/isActive])
-    (:invariant "Every TopologyEdit must have isImmutable=true and undoDepth>0; no edit may permanently alter the source mesh geometry.")
-    (:meaning "Enforces that topology edits are non-destructive and reversible through undo/redo."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :polygon-modeling/entityId)
+    (:required [:polygon-modeling/entityId :polygon-modeling/projectName :polygon-modeling/renderBackend :polygon-modeling/undoDepth :polygon-modeling/redoDepth :polygon-modeling/isRecoverable :polygon-modeling/lastModifiedAt])
+    (:invariant "A TopologyEdit must carry a validationDigest and an executionMode; edits with executionMode 'validate-only' must not mutate scene state.")
+    (:meaning "governed-artifact"))
 
-  (class :polygon-modeler/MeshAsset
+  (class :polygon-modeling/TopologyEdit
     (:extends [:kotoba/Resource])
-    (:implements [:polygon-modeler/DomainGovernedArtifact])
-    (:primary-key :polygon-modeler/entityId)
-    (:required [:polygon-modeler/entityId :polygon-modeler/meshName :polygon-modeler/vertexCount :polygon-modeler/indexCount :polygon-modeler/boundingVolumeDiagonal :polygon-modeler/exchangeFormat])
-    (:invariant "DocumentBundle.isDeterministic must be true; bundleCid must match the SHA-256 hash of the deterministic build output.")
-    (:meaning "Guarantees reproducible document bundle builds for content-addressed IPFS publication."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :polygon-modeling/entityId)
+    (:required [:polygon-modeling/entityId :polygon-modeling/editType :polygon-modeling/isImmutable :polygon-modeling/appliedAt])
+    (:invariant "A MeshAsset must have a non-empty provenanceUri resolving to an IPFS CID; uploads without provenance are rejected.")
+    (:meaning "content-addressed-asset"))
 
-  (class :polygon-modeler/TopologyEdit
+  (class :polygon-modeling/MeshAsset
     (:extends [:kotoba/Resource])
-    (:implements [:polygon-modeler/DomainGovernedArtifact])
-    (:primary-key :polygon-modeler/entityId)
-    (:required [:polygon-modeler/entityId :polygon-modeler/editType :polygon-modeler/isImmutable :polygon-modeler/appliedAt :polygon-modeler/undoDepth])
-    (:invariant "RenderPipeline.backend must be 'webgpu' or 'webgl2'; when 'webgl2' is used, cached mat4/color instance buffers must replace individual draw")
-    (:meaning "Ensures rendering pipelines prefer WebGPU with WebGL2 as a verified fallback."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :polygon-modeling/entityId)
+    (:required [:polygon-modeling/entityId :polygon-modeling/assetName :polygon-modeling/vertexCount :polygon-modeling/triangleCount :polygon-modeling/format :polygon-modeling/provenanceUri :polygon-modeling/uploadedAt])
+    (:invariant "A RenderPipeline must declare firstSubmissionMs and p95SubmitMs thresholds; pipelines exceeding budget must fall back to WebGL2 instance-buf")
+    (:meaning "rendering-governance"))
 
-  (class :polygon-modeler/RenderPipeline
+  (class :polygon-modeling/RenderPipeline
     (:extends [:kotoba/Resource])
-    (:implements [:polygon-modeler/DomainGovernedArtifact])
-    (:primary-key :polygon-modeler/entityId)
-    (:required [:polygon-modeler/entityId :polygon-modeler/backend :polygon-modeler/firstSubmissionMs :polygon-modeler/p95SubmitMs :polygon-modeler/instanceCount :polygon-modeler/residentTriangles])
-    (:invariant "MeshAsset.exchangeFormat must be one of 'EDN' or 'glTF'; vertexCount and indexCount must be positive integers.")
-    (:meaning "Tracks source provenance and exchange format for every mesh asset."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :polygon-modeling/entityId)
+    (:required [:polygon-modeling/entityId :polygon-modeling/pipelineName :polygon-modeling/firstSubmissionMs :polygon-modeling/p95SubmitMs :polygon-modeling/usesInstanceBuffer :polygon-modeling/configuredAt])
+    (:invariant "A DocumentBundle must have a valid bundleCid and webStatus '200' before isArchived can be set to true.")
+    (:meaning "publication-gate"))
 
-  (class :polygon-modeler/MaterialDefinition
+  (class :polygon-modeling/DocumentBundle
     (:extends [:kotoba/Resource])
-    (:implements [:polygon-modeler/DomainGovernedArtifact])
-    (:primary-key :polygon-modeler/entityId)
-    (:required [:polygon-modeler/entityId :polygon-modeler/materialName :polygon-modeler/uvChannel :polygon-modeler/imageUri :polygon-modeler/isProcedural])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :polygon-modeling/entityId)
+    (:required [:polygon-modeling/entityId :polygon-modeling/bundleCid :polygon-modeling/bundleSizeBytes :polygon-modeling/webStatus :polygon-modeling/isArchived :polygon-modeling/publishedAt])
+    (:invariant "A MaterialDefinition with isNonDestructive true must not alter vertex or index data of the target MeshAsset.")
+    (:meaning "surface-treatment"))
+
+  (class :polygon-modeling/MaterialDefinition
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :polygon-modeling/entityId)
+    (:required [:polygon-modeling/entityId :polygon-modeling/materialName :polygon-modeling/uvMapUri :polygon-modeling/isNonDestructive :polygon-modeling/roughness])
     (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
-    (:meaning "A UV/image material definition applied to mesh assets, including texture mapping and shader parameters."))
+    (:meaning "UV/image material definition used in the rendering pipeline, supporting non-destructive material application to mesh assets."))
 
-  (class :polygon-modeler/DocumentBundle
-    (:extends [:kotoba/Resource])
-    (:implements [:polygon-modeler/DomainGovernedArtifact])
-    (:primary-key :polygon-modeler/entityId)
-    (:required [:polygon-modeler/entityId :polygon-modeler/bundleCid :polygon-modeler/bundleSizeBytes :polygon-modeler/webStatus :polygon-modeler/publishedAt :polygon-modeler/isDeterministic])
-    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
-    (:meaning "A self-contained document bundle produced by the kotoba.app build system, published to IPFS with deterministic content-addressing."))
+  (relation :polygon-modeling/projectContainsTopologyEdit
+    (:from :polygon-modeling/ModelingProject)
+    (:to :polygon-modeling/TopologyEdit)
+    (:foreign-key :polygon-modeling/entityId))
 
-  (relation :polygon-modeler/projectContainsMesh
-    (:from :polygon-modeler/ModelingProject)
-    (:to :polygon-modeler/MeshAsset)
-    (:foreign-key :polygon-modeler/entityId))
+  (relation :polygon-modeling/projectReferencesMeshAsset
+    (:from :polygon-modeling/ModelingProject)
+    (:to :polygon-modeling/MeshAsset)
+    (:foreign-key :polygon-modeling/entityId))
 
-  (relation :polygon-modeler/meshHasTopologyEdit
-    (:from :polygon-modeler/MeshAsset)
-    (:to :polygon-modeler/TopologyEdit)
-    (:foreign-key :polygon-modeler/entityId))
+  (relation :polygon-modeling/renderPipelineServesProject
+    (:from :polygon-modeling/RenderPipeline)
+    (:to :polygon-modeling/ModelingProject)
+    (:foreign-key :polygon-modeling/entityId))
 
-  (relation :polygon-modeler/meshUsesMaterial
-    (:from :polygon-modeler/MeshAsset)
-    (:to :polygon-modeler/MaterialDefinition)
-    (:foreign-key :polygon-modeler/entityId))
+  (relation :polygon-modeling/documentBundlePublishesProject
+    (:from :polygon-modeling/DocumentBundle)
+    (:to :polygon-modeling/ModelingProject)
+    (:foreign-key :polygon-modeling/entityId))
 
-  (relation :polygon-modeler/projectUsesRenderPipeline
-    (:from :polygon-modeler/ModelingProject)
-    (:to :polygon-modeler/RenderPipeline)
-    (:foreign-key :polygon-modeler/entityId))
+  (relation :polygon-modeling/materialDefinitionAppliedToMesh
+    (:from :polygon-modeling/MaterialDefinition)
+    (:to :polygon-modeling/MeshAsset)
+    (:foreign-key :polygon-modeling/entityId))
 
-  (relation :polygon-modeler/projectProducesBundle
-    (:from :polygon-modeler/ModelingProject)
-    (:to :polygon-modeler/DocumentBundle)
-    (:foreign-key :polygon-modeler/entityId))
+  (cross-relation :polygon-modeling/polygonModelingToRepositoryAnchor
+    (:from :polygon-modeling/ModelingProject)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :polygon-modeling/repositoryAnchorId))
 
-  (action :polygon-modeler/create-modeling-project
-    (:target :polygon-modeler/ModelingProject)
+  (cross-relation :polygon-modeling/polygonModelingToCanonicalParent
+    (:from :polygon-modeling/ModelingProject)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :polygon-modeling/canonicalTargetId))
+
+  (action :polygon-modeling/create-modeling-project
+    (:target :polygon-modeling/ModelingProject)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Initialize a new interactive polygon-modeling project with a blueprint reference and ISIC classification."))
+    (:meaning "Initialize a new interactive polygon-modeling project with a selected rendering backend and scene configuration."))
 
-  (action :polygon-modeler/upload-mesh-asset
-    (:target :polygon-modeler/MeshAsset)
+  (action :polygon-modeling/apply-topology-edit
+    (:target :polygon-modeling/TopologyEdit)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Upload an arbitrary vertex/index mesh into the WebGPU rendering pipeline and register it as a mesh asset."))
+    (:meaning "Execute an immutable topology edit through kami-engine-modeling, enforcing validation digest and execution mode governance."))
 
-  (action :polygon-modeler/apply-topology-edit
-    (:target :polygon-modeler/TopologyEdit)
+  (action :polygon-modeling/upload-mesh-asset
+    (:target :polygon-modeling/MeshAsset)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Execute an immutable topology edit (BSP Boolean, modifier, or sketch constraint) through kami-engine-modeling."))
+    (:meaning "Upload an arbitrary vertex/index mesh into the WebGPU rendering pipeline with provenance tracking."))
 
-  (action :polygon-modeler/configure-render-pipeline
-    (:target :polygon-modeler/RenderPipeline)
+  (action :polygon-modeling/configure-render-pipeline
+    (:target :polygon-modeling/RenderPipeline)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Set up a rendering pipeline with WebGPU-first or WebGL2-fallback backend and record performance metrics."))
+    (:meaning "Set up the WebGPU-first / WebGL2-fallback rendering pipeline with draw-call strategy and performance thresholds."))
 
-  (action :polygon-modeler/publish-document-bundle
-    (:target :polygon-modeler/DocumentBundle)
+  (action :polygon-modeling/publish-document-bundle
+    (:target :polygon-modeling/DocumentBundle)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Build and publish a self-contained document bundle to IPFS with deterministic content-addressing."))
+    (:meaning "Publish a self-contained document bundle to IPFS with content-addressing and archive status tracking."))
+
+  (action :polygon-modeling/define-material
+    (:target :polygon-modeling/MaterialDefinition)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create a UV/image material definition for non-destructive application to mesh assets."))
 
 )

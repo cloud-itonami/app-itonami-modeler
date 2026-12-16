@@ -11,11 +11,17 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace uploadMeshAsset {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    boundingVolumeDiagonal: {
-      displayName: 'BoundingVolumeDiagonal';
+    assetName: {
+      displayName: 'AssetName';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
-      type: 'double';
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -35,16 +41,16 @@ export namespace uploadMeshAsset {
       nullable: false;
       type: 'string';
     };
-    exchangeFormat: {
-      displayName: 'ExchangeFormat';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
-    };
     executionMode: {
       displayName: 'ExecutionMode';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    format: {
+      displayName: 'Format';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     governanceStatus: {
@@ -53,20 +59,38 @@ export namespace uploadMeshAsset {
       nullable: false;
       type: 'string';
     };
-    indexCount: {
-      displayName: 'IndexCount';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    provenanceUri: {
+      displayName: 'ProvenanceUri';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    triangleCount: {
+      displayName: 'TriangleCount';
       multiplicity: false;
       nullable: false;
       type: 'integer';
     };
-    meshName: {
-      displayName: 'MeshName';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
     updatedAt: {
       displayName: 'UpdatedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    uploadedAt: {
+      displayName: 'UploadedAt';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
@@ -86,10 +110,12 @@ export namespace uploadMeshAsset {
   };
 
   /**
-   * Upload an arbitrary vertex/index mesh into the WebGPU rendering pipeline and register it as a mesh asset.
+   * Upload an arbitrary vertex/index mesh into the WebGPU rendering pipeline with provenance tracking.
    */
   export interface Params {
-    readonly boundingVolumeDiagonal?: ActionParam.PrimitiveType<'double'> | null;
+    readonly assetName: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -97,17 +123,23 @@ export namespace uploadMeshAsset {
 
     readonly entityId: ActionParam.PrimitiveType<'string'>;
 
-    readonly exchangeFormat?: ActionParam.PrimitiveType<'string'> | null;
-
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
+
+    readonly format?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly indexCount: ActionParam.PrimitiveType<'integer'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly meshName: ActionParam.PrimitiveType<'string'>;
+    readonly provenanceUri?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly triangleCount: ActionParam.PrimitiveType<'integer'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly uploadedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
 
@@ -117,7 +149,7 @@ export namespace uploadMeshAsset {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Upload an arbitrary vertex/index mesh into the WebGPU rendering pipeline and register it as a mesh asset.
+     * Upload an arbitrary vertex/index mesh into the WebGPU rendering pipeline with provenance tracking.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: uploadMeshAsset.Params,
@@ -132,29 +164,33 @@ export namespace uploadMeshAsset {
 }
 
 /**
- * Upload an arbitrary vertex/index mesh into the WebGPU rendering pipeline and register it as a mesh asset.
+ * Upload an arbitrary vertex/index mesh into the WebGPU rendering pipeline with provenance tracking.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"double">} [boundingVolumeDiagonal]
+ * @param {ActionParam.PrimitiveType<"string">} assetName
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
- * @param {ActionParam.PrimitiveType<"string">} [exchangeFormat]
  * @param {ActionParam.PrimitiveType<"string">} executionMode
+ * @param {ActionParam.PrimitiveType<"string">} [format]
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"integer">} indexCount
- * @param {ActionParam.PrimitiveType<"string">} meshName
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [provenanceUri]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"integer">} triangleCount
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [uploadedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  * @param {ActionParam.PrimitiveType<"integer">} vertexCount
  */
 export interface uploadMeshAsset extends ActionDefinition<uploadMeshAsset.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'uploadMeshAsset';
-    description: 'Upload an arbitrary vertex/index mesh into the WebGPU rendering pipeline and register it as a mesh asset.';
+    description: 'Upload an arbitrary vertex/index mesh into the WebGPU rendering pipeline with provenance tracking.';
     displayName: 'Upload Mesh Asset';
     modifiedEntities: {
       MeshAsset: {
