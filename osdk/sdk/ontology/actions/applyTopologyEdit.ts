@@ -17,6 +17,12 @@ export namespace applyTopologyEdit {
       nullable: false;
       type: 'timestamp';
     };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -59,11 +65,17 @@ export namespace applyTopologyEdit {
       nullable: false;
       type: 'boolean';
     };
-    undoDepth: {
-      displayName: 'UndoDepth';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'integer';
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -80,10 +92,12 @@ export namespace applyTopologyEdit {
   };
 
   /**
-   * Execute an immutable topology edit (BSP Boolean, modifier, or sketch constraint) through kami-engine-modeling.
+   * Execute an immutable topology edit through kami-engine-modeling, enforcing validation digest and execution mode governance.
    */
   export interface Params {
     readonly appliedAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -99,7 +113,9 @@ export namespace applyTopologyEdit {
 
     readonly isImmutable: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly undoDepth?: ActionParam.PrimitiveType<'integer'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +125,7 @@ export namespace applyTopologyEdit {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Execute an immutable topology edit (BSP Boolean, modifier, or sketch constraint) through kami-engine-modeling.
+     * Execute an immutable topology edit through kami-engine-modeling, enforcing validation digest and execution mode governance.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: applyTopologyEdit.Params,
@@ -124,13 +140,14 @@ export namespace applyTopologyEdit {
 }
 
 /**
- * Execute an immutable topology edit (BSP Boolean, modifier, or sketch constraint) through kami-engine-modeling.
+ * Execute an immutable topology edit through kami-engine-modeling, enforcing validation digest and execution mode governance.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
  * @param {ActionParam.PrimitiveType<"timestamp">} appliedAt
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"string">} editType
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
@@ -138,14 +155,15 @@ export namespace applyTopologyEdit {
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"boolean">} isImmutable
- * @param {ActionParam.PrimitiveType<"integer">} [undoDepth]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface applyTopologyEdit extends ActionDefinition<applyTopologyEdit.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'applyTopologyEdit';
-    description: 'Execute an immutable topology edit (BSP Boolean, modifier, or sketch constraint) through kami-engine-modeling.';
+    description: 'Execute an immutable topology edit through kami-engine-modeling, enforcing validation digest and execution mode governance.';
     displayName: 'Apply Topology Edit';
     modifiedEntities: {
       TopologyEdit: {

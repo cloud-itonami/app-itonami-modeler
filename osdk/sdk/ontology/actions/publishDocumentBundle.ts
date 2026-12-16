@@ -23,6 +23,12 @@ export namespace publishDocumentBundle {
       nullable: false;
       type: 'integer';
     };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -53,17 +59,29 @@ export namespace publishDocumentBundle {
       nullable: false;
       type: 'string';
     };
-    isDeterministic: {
-      displayName: 'IsDeterministic';
+    isArchived: {
+      displayName: 'IsArchived';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     publishedAt: {
       displayName: 'PublishedAt';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -81,17 +99,19 @@ export namespace publishDocumentBundle {
       displayName: 'WebStatus';
       multiplicity: false;
       nullable: false;
-      type: 'integer';
+      type: 'string';
     };
   };
 
   /**
-   * Build and publish a self-contained document bundle to IPFS with deterministic content-addressing.
+   * Publish a self-contained document bundle to IPFS with content-addressing and archive status tracking.
    */
   export interface Params {
     readonly bundleCid: ActionParam.PrimitiveType<'string'>;
 
     readonly bundleSizeBytes: ActionParam.PrimitiveType<'integer'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -103,21 +123,25 @@ export namespace publishDocumentBundle {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isDeterministic?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isArchived?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly publishedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
 
-    readonly webStatus: ActionParam.PrimitiveType<'integer'>;
+    readonly webStatus: ActionParam.PrimitiveType<'string'>;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Build and publish a self-contained document bundle to IPFS with deterministic content-addressing.
+     * Publish a self-contained document bundle to IPFS with content-addressing and archive status tracking.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: publishDocumentBundle.Params,
@@ -132,7 +156,7 @@ export namespace publishDocumentBundle {
 }
 
 /**
- * Build and publish a self-contained document bundle to IPFS with deterministic content-addressing.
+ * Publish a self-contained document bundle to IPFS with content-addressing and archive status tracking.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
@@ -140,21 +164,24 @@ export namespace publishDocumentBundle {
  * the object, whereas undefined would not modify that property._
  * @param {ActionParam.PrimitiveType<"string">} bundleCid
  * @param {ActionParam.PrimitiveType<"integer">} bundleSizeBytes
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isDeterministic]
+ * @param {ActionParam.PrimitiveType<"boolean">} [isArchived]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"timestamp">} [publishedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
- * @param {ActionParam.PrimitiveType<"integer">} webStatus
+ * @param {ActionParam.PrimitiveType<"string">} webStatus
  */
 export interface publishDocumentBundle extends ActionDefinition<publishDocumentBundle.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'publishDocumentBundle';
-    description: 'Build and publish a self-contained document bundle to IPFS with deterministic content-addressing.';
+    description: 'Publish a self-contained document bundle to IPFS with content-addressing and archive status tracking.';
     displayName: 'Publish Document Bundle';
     modifiedEntities: {
       DocumentBundle: {

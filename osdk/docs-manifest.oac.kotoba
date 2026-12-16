@@ -1,0 +1,24 @@
+; Markdown Documentation OaC Manifest for cloud-itonami/app-itonami-modeler
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology cloud.itonami.polygonmodeling.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "cloud-itonami/app-itonami-modeler")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 2)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 1805)
+    (:md/sha256 "4285e44b7f7ed0efaef39db92e681ac7c87447cb78dcc220dbe3650c06f1a18e"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "docs/tutorial.md")
+    (:md/role :doc)
+    (:md/bytes 840)
+    (:md/sha256 "66638e26b6d8b1c96094b665c5d7a6ac8e00950330222a4b3a574f78e19db7c3"))
+
+)

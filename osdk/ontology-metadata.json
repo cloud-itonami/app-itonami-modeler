@@ -2,7 +2,7 @@
   "actionTypes": {
     "apply-topology-edit": {
       "apiName": "apply-topology-edit",
-      "description": "Execute an immutable topology edit (BSP Boolean, modifier, or sketch constraint) through kami-engine-modeling.",
+      "description": "Execute an immutable topology edit through kami-engine-modeling, enforcing validation digest and execution mode governance.",
       "displayName": "Apply Topology Edit",
       "operations": [
         {
@@ -18,6 +18,15 @@
           "description": "",
           "displayName": "AppliedAt",
           "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -127,12 +136,21 @@
           "required": true,
           "typeClasses": []
         },
-        "undoDepth": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "integer"
+            "type": "string"
           },
           "description": "",
-          "displayName": "UndoDepth",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -160,7 +178,7 @@
     },
     "configure-render-pipeline": {
       "apiName": "configure-render-pipeline",
-      "description": "Set up a rendering pipeline with WebGPU-first or WebGL2-fallback backend and record performance metrics.",
+      "description": "Set up the WebGPU-first / WebGL2-fallback rendering pipeline with draw-call strategy and performance thresholds.",
       "displayName": "Configure Render Pipeline",
       "operations": [
         {
@@ -169,13 +187,22 @@
         }
       ],
       "parameters": {
-        "backend": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "Backend",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "configuredAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "ConfiguredAt",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -276,12 +303,12 @@
             }
           }
         },
-        "instanceCount": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "integer"
+            "type": "string"
           },
           "description": "",
-          "displayName": "InstanceCount",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
@@ -294,12 +321,21 @@
           "required": true,
           "typeClasses": []
         },
-        "residentTriangles": {
+        "pipelineName": {
           "dataType": {
-            "type": "integer"
+            "type": "string"
           },
           "description": "",
-          "displayName": "ResidentTriangles",
+          "displayName": "PipelineName",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -309,6 +345,15 @@
           },
           "description": "",
           "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "usesInstanceBuffer": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "UsesInstanceBuffer",
           "required": false,
           "typeClasses": []
         },
@@ -327,7 +372,7 @@
     },
     "create-modeling-project": {
       "apiName": "create-modeling-project",
-      "description": "Initialize a new interactive polygon-modeling project with a blueprint reference and ISIC classification.",
+      "description": "Initialize a new interactive polygon-modeling project with a selected rendering backend and scene configuration.",
       "displayName": "Create Modeling Project",
       "operations": [
         {
@@ -336,13 +381,13 @@
         }
       ],
       "parameters": {
-        "blueprintId": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "BlueprintId",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -434,22 +479,31 @@
             }
           }
         },
-        "isActive": {
+        "isRecoverable": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsActive",
+          "displayName": "IsRecoverable",
           "required": false,
           "typeClasses": []
         },
-        "isicRev5Code": {
+        "lastModifiedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "LastModifiedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "IsicRev5Code",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
           "typeClasses": []
         },
         "projectName": {
@@ -458,6 +512,42 @@
           },
           "description": "",
           "displayName": "ProjectName",
+          "required": true,
+          "typeClasses": []
+        },
+        "redoDepth": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "RedoDepth",
+          "required": false,
+          "typeClasses": []
+        },
+        "renderBackend": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RenderBackend",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "undoDepth": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "UndoDepth",
           "required": true,
           "typeClasses": []
         },
@@ -483,9 +573,194 @@
       "rid": "ri.action.create-modeling-project",
       "status": "ACTIVE"
     },
+    "define-material": {
+      "apiName": "define-material",
+      "description": "Create a UV/image material definition for non-destructive application to mesh assets.",
+      "displayName": "Define Material",
+      "operations": [
+        {
+          "objectTypeApiName": "MaterialDefinition",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "isNonDestructive": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsNonDestructive",
+          "required": true,
+          "typeClasses": []
+        },
+        "materialName": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "MaterialName",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "roughness": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "Roughness",
+          "required": false,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "uvMapUri": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "UvMapUri",
+          "required": true,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.define-material",
+      "status": "ACTIVE"
+    },
     "publish-document-bundle": {
       "apiName": "publish-document-bundle",
-      "description": "Build and publish a self-contained document bundle to IPFS with deterministic content-addressing.",
+      "description": "Publish a self-contained document bundle to IPFS with content-addressing and archive status tracking.",
       "displayName": "Publish Document Bundle",
       "operations": [
         {
@@ -512,6 +787,15 @@
           "required": true,
           "typeClasses": []
         },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -601,12 +885,21 @@
             }
           }
         },
-        "isDeterministic": {
+        "isArchived": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsDeterministic",
+          "displayName": "IsArchived",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
@@ -616,6 +909,15 @@
           },
           "description": "",
           "displayName": "PublishedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -639,7 +941,7 @@
         },
         "webStatus": {
           "dataType": {
-            "type": "integer"
+            "type": "string"
           },
           "description": "",
           "displayName": "WebStatus",
@@ -652,7 +954,7 @@
     },
     "upload-mesh-asset": {
       "apiName": "upload-mesh-asset",
-      "description": "Upload an arbitrary vertex/index mesh into the WebGPU rendering pipeline and register it as a mesh asset.",
+      "description": "Upload an arbitrary vertex/index mesh into the WebGPU rendering pipeline with provenance tracking.",
       "displayName": "Upload Mesh Asset",
       "operations": [
         {
@@ -661,12 +963,21 @@
         }
       ],
       "parameters": {
-        "boundingVolumeDiagonal": {
+        "assetName": {
           "dataType": {
-            "type": "double"
+            "type": "string"
           },
           "description": "",
-          "displayName": "BoundingVolumeDiagonal",
+          "displayName": "AssetName",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
@@ -697,15 +1008,6 @@
           "required": true,
           "typeClasses": []
         },
-        "exchangeFormat": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ExchangeFormat",
-          "required": false,
-          "typeClasses": []
-        },
         "executionMode": {
           "dataType": {
             "type": "string"
@@ -732,6 +1034,15 @@
               }
             }
           }
+        },
+        "format": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Format",
+          "required": false,
+          "typeClasses": []
         },
         "governanceStatus": {
           "dataType": {
@@ -768,21 +1079,39 @@
             }
           }
         },
-        "indexCount": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "IndexCount",
-          "required": true,
-          "typeClasses": []
-        },
-        "meshName": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "MeshName",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "provenanceUri": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ProvenanceUri",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "triangleCount": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "TriangleCount",
           "required": true,
           "typeClasses": []
         },
@@ -792,6 +1121,15 @@
           },
           "description": "",
           "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "uploadedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UploadedAt",
           "required": false,
           "typeClasses": []
         },
@@ -820,117 +1158,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-modeler under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "DocumentBundle": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -939,11 +1269,10 @@
       },
       "linkTypes": [
         {
-          "apiName": "parentProject",
-          "cardinality": "ONE",
-          "displayName": "parentProject",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.ModelingProject.project-produces-bundle.DocumentBundle",
+          "apiName": "publishedProjects",
+          "cardinality": "MANY",
+          "displayName": "publishedProjects",
+          "linkTypeRid": "ri.DocumentBundle.document-bundle-publishes-project.ModelingProject",
           "objectTypeApiName": "ModelingProject",
           "status": "ACTIVE"
         }
@@ -952,7 +1281,7 @@
         "aliases": [],
         "apiName": "DocumentBundle",
         "datasources": [],
-        "description": "A self-contained document bundle produced by the kotoba.app build system, published to IPFS with deterministic content-addressing.",
+        "description": "A published document bundle containing the self-contained HTML application, with IPFS content-addressing and archive status.",
         "displayName": "Document Bundle",
         "icon": {
           "color": "#2D72D2",
@@ -980,6 +1309,18 @@
             },
             "displayName": "BundleSizeBytes",
             "rid": "ri.DocumentBundle.bundleSizeBytes",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.DocumentBundle.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1046,12 +1387,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isDeterministic": {
+          "isArchived": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsDeterministic",
-            "rid": "ri.DocumentBundle.isDeterministic",
+            "displayName": "IsArchived",
+            "rid": "ri.DocumentBundle.isArchived",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.DocumentBundle.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1064,6 +1417,18 @@
             },
             "displayName": "PublishedAt",
             "rid": "ri.DocumentBundle.publishedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.DocumentBundle.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1096,7 +1461,7 @@
           },
           "webStatus": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
             "displayName": "WebStatus",
             "rid": "ri.DocumentBundle.webStatus",
@@ -1116,7 +1481,7 @@
     "MaterialDefinition": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1125,11 +1490,10 @@
       },
       "linkTypes": [
         {
-          "apiName": "parentMesh",
-          "cardinality": "ONE",
-          "displayName": "parentMesh",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.MeshAsset.mesh-uses-material.MaterialDefinition",
+          "apiName": "appliedMeshAssets",
+          "cardinality": "MANY",
+          "displayName": "appliedMeshAssets",
+          "linkTypeRid": "ri.MaterialDefinition.material-definition-applied-to-mesh.MeshAsset",
           "objectTypeApiName": "MeshAsset",
           "status": "ACTIVE"
         }
@@ -1138,7 +1502,7 @@
         "aliases": [],
         "apiName": "MaterialDefinition",
         "datasources": [],
-        "description": "A UV/image material definition applied to mesh assets, including texture mapping and shader parameters.",
+        "description": "UV/image material definition used in the rendering pipeline, supporting non-destructive material application to mesh assets.",
         "displayName": "Material Definition",
         "icon": {
           "color": "#2D72D2",
@@ -1148,6 +1512,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.MaterialDefinition.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1208,24 +1584,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "imageUri": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ImageUri",
-            "rid": "ri.MaterialDefinition.imageUri",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "isProcedural": {
+          "isNonDestructive": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsProcedural",
-            "rid": "ri.MaterialDefinition.isProcedural",
+            "displayName": "IsNonDestructive",
+            "rid": "ri.MaterialDefinition.isNonDestructive",
             "status": {
               "type": "active"
             },
@@ -1244,6 +1608,42 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.MaterialDefinition.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.MaterialDefinition.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "roughness": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "Roughness",
+            "rid": "ri.MaterialDefinition.roughness",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "updatedAt": {
             "dataType": {
               "type": "timestamp"
@@ -1256,12 +1656,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "uvChannel": {
+          "uvMapUri": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "UvChannel",
-            "rid": "ri.MaterialDefinition.uvChannel",
+            "displayName": "UvMapUri",
+            "rid": "ri.MaterialDefinition.uvMapUri",
             "status": {
               "type": "active"
             },
@@ -1290,7 +1690,7 @@
     "MeshAsset": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1303,23 +1703,16 @@
           "cardinality": "ONE",
           "displayName": "parentProject",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.ModelingProject.project-contains-mesh.MeshAsset",
+          "linkTypeRid": "ri.ModelingProject.project-references-mesh-asset.MeshAsset",
           "objectTypeApiName": "ModelingProject",
           "status": "ACTIVE"
         },
         {
-          "apiName": "topologyEdits",
-          "cardinality": "MANY",
-          "displayName": "topologyEdits",
-          "linkTypeRid": "ri.MeshAsset.mesh-has-topology-edit.TopologyEdit",
-          "objectTypeApiName": "TopologyEdit",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "materials",
-          "cardinality": "MANY",
-          "displayName": "materials",
-          "linkTypeRid": "ri.MeshAsset.mesh-uses-material.MaterialDefinition",
+          "apiName": "targetMeshAsset",
+          "cardinality": "ONE",
+          "displayName": "targetMeshAsset",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.MaterialDefinition.material-definition-applied-to-mesh.MeshAsset",
           "objectTypeApiName": "MaterialDefinition",
           "status": "ACTIVE"
         }
@@ -1328,7 +1721,7 @@
         "aliases": [],
         "apiName": "MeshAsset",
         "datasources": [],
-        "description": "An arbitrary vertex/index mesh uploaded into the WebGPU rendering pipeline, representing a 3D polygon model.",
+        "description": "An arbitrary vertex/index mesh uploaded into the WebGPU rendering pipeline, with provenance tracking and format metadata.",
         "displayName": "Mesh Asset",
         "icon": {
           "color": "#2D72D2",
@@ -1338,12 +1731,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "boundingVolumeDiagonal": {
+          "assetName": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "BoundingVolumeDiagonal",
-            "rid": "ri.MeshAsset.boundingVolumeDiagonal",
+            "displayName": "AssetName",
+            "rid": "ri.MeshAsset.assetName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.MeshAsset.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1386,24 +1791,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "exchangeFormat": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ExchangeFormat",
-            "rid": "ri.MeshAsset.exchangeFormat",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "executionMode": {
             "dataType": {
               "type": "string"
             },
             "displayName": "ExecutionMode",
             "rid": "ri.MeshAsset.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "format": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Format",
+            "rid": "ri.MeshAsset.format",
             "status": {
               "type": "active"
             },
@@ -1422,24 +1827,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "indexCount": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "IndexCount",
-            "rid": "ri.MeshAsset.indexCount",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.MeshAsset.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "meshName": {
+          "provenanceUri": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "MeshName",
-            "rid": "ri.MeshAsset.meshName",
+            "displayName": "ProvenanceUri",
+            "rid": "ri.MeshAsset.provenanceUri",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.MeshAsset.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "triangleCount": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "TriangleCount",
+            "rid": "ri.MeshAsset.triangleCount",
             "status": {
               "type": "active"
             },
@@ -1452,6 +1881,18 @@
             },
             "displayName": "UpdatedAt",
             "rid": "ri.MeshAsset.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "uploadedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UploadedAt",
+            "rid": "ri.MeshAsset.uploadedAt",
             "status": {
               "type": "active"
             },
@@ -1492,7 +1933,7 @@
     "ModelingProject": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1501,27 +1942,55 @@
       },
       "linkTypes": [
         {
+          "apiName": "topologyEdits",
+          "cardinality": "MANY",
+          "displayName": "topologyEdits",
+          "linkTypeRid": "ri.ModelingProject.project-contains-topology-edit.TopologyEdit",
+          "objectTypeApiName": "TopologyEdit",
+          "status": "ACTIVE"
+        },
+        {
           "apiName": "meshAssets",
           "cardinality": "MANY",
           "displayName": "meshAssets",
-          "linkTypeRid": "ri.ModelingProject.project-contains-mesh.MeshAsset",
+          "linkTypeRid": "ri.ModelingProject.project-references-mesh-asset.MeshAsset",
           "objectTypeApiName": "MeshAsset",
           "status": "ACTIVE"
         },
         {
-          "apiName": "renderPipelines",
-          "cardinality": "MANY",
-          "displayName": "renderPipelines",
-          "linkTypeRid": "ri.ModelingProject.project-uses-render-pipeline.RenderPipeline",
+          "apiName": "servingPipeline",
+          "cardinality": "ONE",
+          "displayName": "servingPipeline",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.RenderPipeline.render-pipeline-serves-project.ModelingProject",
           "objectTypeApiName": "RenderPipeline",
           "status": "ACTIVE"
         },
         {
-          "apiName": "documentBundles",
-          "cardinality": "MANY",
-          "displayName": "documentBundles",
-          "linkTypeRid": "ri.ModelingProject.project-produces-bundle.DocumentBundle",
+          "apiName": "sourceProject",
+          "cardinality": "ONE",
+          "displayName": "sourceProject",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.DocumentBundle.document-bundle-publishes-project.ModelingProject",
           "objectTypeApiName": "DocumentBundle",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.polygon-modeling-to-repository-anchor.ModelingProject",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.polygon-modeling-to-canonical-parent.ModelingProject",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1529,7 +1998,7 @@
         "aliases": [],
         "apiName": "ModelingProject",
         "datasources": [],
-        "description": "A top-level interactive polygon-modeling session or project that aggregates meshes, topology edits, and rendering configuration.",
+        "description": "Top-level container for an interactive polygon-modeling session, tracking scene state, undo/redo depth, and rendering backend selection.",
         "displayName": "Modeling Project",
         "icon": {
           "color": "#2D72D2",
@@ -1539,12 +2008,12 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "blueprintId": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "BlueprintId",
-            "rid": "ri.ModelingProject.blueprintId",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ModelingProject.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1611,24 +2080,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isActive": {
+          "isRecoverable": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsActive",
-            "rid": "ri.ModelingProject.isActive",
+            "displayName": "IsRecoverable",
+            "rid": "ri.ModelingProject.isRecoverable",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isicRev5Code": {
+          "lastModifiedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "LastModifiedAt",
+            "rid": "ri.ModelingProject.lastModifiedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "IsicRev5Code",
-            "rid": "ri.ModelingProject.isicRev5Code",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ModelingProject.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1641,6 +2122,54 @@
             },
             "displayName": "ProjectName",
             "rid": "ri.ModelingProject.projectName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "redoDepth": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "RedoDepth",
+            "rid": "ri.ModelingProject.redoDepth",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "renderBackend": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RenderBackend",
+            "rid": "ri.ModelingProject.renderBackend",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ModelingProject.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "undoDepth": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "UndoDepth",
+            "rid": "ri.ModelingProject.undoDepth",
             "status": {
               "type": "active"
             },
@@ -1681,7 +2210,7 @@
     "RenderPipeline": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1690,11 +2219,10 @@
       },
       "linkTypes": [
         {
-          "apiName": "parentProject",
-          "cardinality": "ONE",
-          "displayName": "parentProject",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.ModelingProject.project-uses-render-pipeline.RenderPipeline",
+          "apiName": "servedProjects",
+          "cardinality": "MANY",
+          "displayName": "servedProjects",
+          "linkTypeRid": "ri.RenderPipeline.render-pipeline-serves-project.ModelingProject",
           "objectTypeApiName": "ModelingProject",
           "status": "ACTIVE"
         }
@@ -1703,7 +2231,7 @@
         "aliases": [],
         "apiName": "RenderPipeline",
         "datasources": [],
-        "description": "A rendering pipeline configuration targeting WebGPU-first with WebGL2 fallback, including performance metrics and draw-call strategy.",
+        "description": "Configuration for the WebGPU-first / WebGL2-fallback rendering pipeline, including draw-call strategy and performance metrics.",
         "displayName": "Render Pipeline",
         "icon": {
           "color": "#2D72D2",
@@ -1713,12 +2241,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "backend": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "Backend",
-            "rid": "ri.RenderPipeline.backend",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.RenderPipeline.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "configuredAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "ConfiguredAt",
+            "rid": "ri.RenderPipeline.configuredAt",
             "status": {
               "type": "active"
             },
@@ -1797,12 +2337,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "instanceCount": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "InstanceCount",
-            "rid": "ri.RenderPipeline.instanceCount",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.RenderPipeline.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1821,12 +2361,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "residentTriangles": {
+          "pipelineName": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "ResidentTriangles",
-            "rid": "ri.RenderPipeline.residentTriangles",
+            "displayName": "PipelineName",
+            "rid": "ri.RenderPipeline.pipelineName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.RenderPipeline.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1839,6 +2391,18 @@
             },
             "displayName": "UpdatedAt",
             "rid": "ri.RenderPipeline.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "usesInstanceBuffer": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "UsesInstanceBuffer",
+            "rid": "ri.RenderPipeline.usesInstanceBuffer",
             "status": {
               "type": "active"
             },
@@ -1867,7 +2431,7 @@
     "TopologyEdit": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1876,12 +2440,12 @@
       },
       "linkTypes": [
         {
-          "apiName": "parentMesh",
+          "apiName": "parentProject",
           "cardinality": "ONE",
-          "displayName": "parentMesh",
+          "displayName": "parentProject",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.MeshAsset.mesh-has-topology-edit.TopologyEdit",
-          "objectTypeApiName": "MeshAsset",
+          "linkTypeRid": "ri.ModelingProject.project-contains-topology-edit.TopologyEdit",
+          "objectTypeApiName": "ModelingProject",
           "status": "ACTIVE"
         }
       ],
@@ -1889,7 +2453,7 @@
         "aliases": [],
         "apiName": "TopologyEdit",
         "datasources": [],
-        "description": "An immutable topology edit operation executed through kami-engine-modeling, such as BSP Boolean workflows or non-destructive modifiers.",
+        "description": "An immutable topology edit record executed through kami-engine-modeling, capturing BSP Boolean workflows, sketch constraints, and modifier operations.",
         "displayName": "Topology Edit",
         "icon": {
           "color": "#2D72D2",
@@ -1905,6 +2469,18 @@
             },
             "displayName": "AppliedAt",
             "rid": "ri.TopologyEdit.appliedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.TopologyEdit.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1995,12 +2571,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "undoDepth": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "UndoDepth",
-            "rid": "ri.TopologyEdit.undoDepth",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.TopologyEdit.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.TopologyEdit.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -2037,54 +2625,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "polygonModelingGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "polygonModelingGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.polygon-modeling-to-repository-anchor.ModelingProject",
+          "objectTypeApiName": "ModelingProject",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "polygonModelingDomainItems",
+          "cardinality": "MANY",
+          "displayName": "polygonModelingDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.polygon-modeling-to-canonical-parent.ModelingProject",
+          "objectTypeApiName": "ModelingProject",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiModeler",
-    "description": "Ontology for interactive polygon-modeling projects, mesh assets, topology edits, rendering pipelines, and material workflows within the kami-app-modeler application.",
+    "description": "Governed ontology for interactive polygon modeling projects, topology edits, mesh assets, render pipelines, and document bundles within the kami-engine-modeling pipeline.",
     "displayName": "Kami Polygon Modeler Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-modeler-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

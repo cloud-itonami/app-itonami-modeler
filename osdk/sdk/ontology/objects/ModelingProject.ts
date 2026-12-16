@@ -1,9 +1,12 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
+import type { TopologyEdit } from './TopologyEdit.js';
 import type { MeshAsset } from './MeshAsset.js';
 import type { RenderPipeline } from './RenderPipeline.js';
 import type { DocumentBundle } from './DocumentBundle.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,31 +22,39 @@ import type {
 
 export namespace ModelingProject {
   export type PropertyKeys =
-    | 'blueprintId'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isActive'
-    | 'isicRev5Code'
+    | 'isRecoverable'
+    | 'lastModifiedAt'
+    | 'ontologyVerificationState'
     | 'projectName'
+    | 'redoDepth'
+    | 'renderBackend'
+    | 'repositoryAnchorId'
+    | 'undoDepth'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly documentBundles: DocumentBundle.ObjectSet;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
     readonly meshAssets: MeshAsset.ObjectSet;
-    readonly renderPipelines: RenderPipeline.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
+    readonly servingPipeline: $SingleLinkAccessor<RenderPipeline>;
+    readonly sourceProject: $SingleLinkAccessor<DocumentBundle>;
+    readonly topologyEdits: TopologyEdit.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BlueprintId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly blueprintId: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -77,21 +88,51 @@ export namespace ModelingProject {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'IsRecoverable'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly isRecoverable: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsicRev5Code'
+     *   display name: 'LastModifiedAt'
      */
-    readonly isicRev5Code: $PropType['string'] | undefined;
+    readonly lastModifiedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'ProjectName'
      */
     readonly projectName: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RedoDepth'
+     */
+    readonly redoDepth: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RenderBackend'
+     */
+    readonly renderBackend: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'UndoDepth'
+     */
+    readonly undoDepth: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -134,7 +175,7 @@ export interface ModelingProject extends $ObjectTypeDefinition {
     strictProps: ModelingProject.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ModelingProject';
-    description: 'A top-level interactive polygon-modeling session or project that aggregates meshes, topology edits, and rendering configuration.';
+    description: 'Top-level container for an interactive polygon-modeling session, tracking scene state, undo/redo depth, and rendering backend selection.';
     displayName: 'Modeling Project';
     icon: {
       type: 'blueprint';
@@ -143,15 +184,18 @@ export interface ModelingProject extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      documentBundles: $ObjectMetadata.Link<DocumentBundle, true>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
       meshAssets: $ObjectMetadata.Link<MeshAsset, true>;
-      renderPipelines: $ObjectMetadata.Link<RenderPipeline, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
+      servingPipeline: $ObjectMetadata.Link<RenderPipeline, false>;
+      sourceProject: $ObjectMetadata.Link<DocumentBundle, false>;
+      topologyEdits: $ObjectMetadata.Link<TopologyEdit, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -160,9 +204,9 @@ export interface ModelingProject extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'BlueprintId'
+       *   display name: 'CanonicalTargetId'
        */
-      blueprintId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -196,21 +240,51 @@ export interface ModelingProject extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'IsRecoverable'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isRecoverable: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsicRev5Code'
+       *   display name: 'LastModifiedAt'
        */
-      isicRev5Code: $PropertyDef<'string', 'nullable', 'single'>;
+      lastModifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'ProjectName'
        */
       projectName: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RedoDepth'
+       */
+      redoDepth: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RenderBackend'
+       */
+      renderBackend: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'UndoDepth'
+       */
+      undoDepth: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *

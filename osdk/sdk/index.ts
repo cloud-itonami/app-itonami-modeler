@@ -2,6 +2,7 @@ export {
   applyTopologyEdit,
   configureRenderPipeline,
   createModelingProject,
+  defineMaterial,
   publishDocumentBundle,
   uploadMeshAsset,
 } from './ontology/actions.js';
@@ -12,9 +13,11 @@ export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
   DocumentBundle,
+  RepositoryAnchor,
   MaterialDefinition,
   MeshAsset,
   ModelingProject,
+  SekaiShushuDomain,
   RenderPipeline,
   TopologyEdit,
 } from './ontology/objects.js';

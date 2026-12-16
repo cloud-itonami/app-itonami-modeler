@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { MeshAsset } from './MeshAsset.js';
+import type { ModelingProject } from './ModelingProject.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,6 +18,7 @@ import type {
 export namespace TopologyEdit {
   export type PropertyKeys =
     | 'appliedAt'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'editType'
     | 'egressPermitted'
@@ -25,12 +26,13 @@ export namespace TopologyEdit {
     | 'executionMode'
     | 'governanceStatus'
     | 'isImmutable'
-    | 'undoDepth'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly parentMesh: $SingleLinkAccessor<MeshAsset>;
+    readonly parentProject: $SingleLinkAccessor<ModelingProject>;
   }
 
   export interface Props {
@@ -40,6 +42,12 @@ export namespace TopologyEdit {
      *   display name: 'AppliedAt'
      */
     readonly appliedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -85,9 +93,15 @@ export namespace TopologyEdit {
     /**
      *   property status: active
      *
-     *   display name: 'UndoDepth'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly undoDepth: $PropType['integer'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +144,7 @@ export interface TopologyEdit extends $ObjectTypeDefinition {
     strictProps: TopologyEdit.StrictProps;
     requiredProps: 'entityId';
     apiName: 'TopologyEdit';
-    description: 'An immutable topology edit operation executed through kami-engine-modeling, such as BSP Boolean workflows or non-destructive modifiers.';
+    description: 'An immutable topology edit record executed through kami-engine-modeling, capturing BSP Boolean workflows, sketch constraints, and modifier operations.';
     displayName: 'Topology Edit';
     icon: {
       type: 'blueprint';
@@ -139,13 +153,13 @@ export interface TopologyEdit extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      parentMesh: $ObjectMetadata.Link<MeshAsset, false>;
+      parentProject: $ObjectMetadata.Link<ModelingProject, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -157,6 +171,12 @@ export interface TopologyEdit extends $ObjectTypeDefinition {
        *   display name: 'AppliedAt'
        */
       appliedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -202,9 +222,15 @@ export interface TopologyEdit extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'UndoDepth'
+       *   display name: 'OntologyVerificationState'
        */
-      undoDepth: $PropertyDef<'integer', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

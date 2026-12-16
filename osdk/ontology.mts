@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,51 +34,92 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-modeler under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
@@ -84,44 +128,25 @@ export const objModelingProject = defineObject({
   apiName: "ModelingProject",
   displayName: "Modeling Project",
   pluralDisplayName: "Modeling Projects",
-  description: "A top-level interactive polygon-modeling session or project that aggregates meshes, topology edits, and rendering configuration.",
+  description: "Top-level container for an interactive polygon-modeling session, tracking scene state, undo/redo depth, and rendering backend selection.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     projectName: str(),
-    blueprintId: str(),
-    isicRev5Code: str(),
-    isActive: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objMeshAsset = defineObject({
-  apiName: "MeshAsset",
-  displayName: "Mesh Asset",
-  pluralDisplayName: "Mesh Assets",
-  description: "An arbitrary vertex/index mesh uploaded into the WebGPU rendering pipeline, representing a 3D polygon model.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    meshName: str(),
-    vertexCount: int(),
-    indexCount: int(),
-    boundingVolumeDiagonal: dbl(),
-    exchangeFormat: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    renderBackend: str(),
+    undoDepth: int(),
+    redoDepth: int(),
+    isRecoverable: bool(),
+    lastModifiedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -131,7 +156,7 @@ export const objTopologyEdit = defineObject({
   apiName: "TopologyEdit",
   displayName: "Topology Edit",
   pluralDisplayName: "Topology Edits",
-  description: "An immutable topology edit operation executed through kami-engine-modeling, such as BSP Boolean workflows or non-destructive modifiers.",
+  description: "An immutable topology edit record executed through kami-engine-modeling, capturing BSP Boolean workflows, sketch constraints, and modifier operations.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
@@ -140,11 +165,41 @@ export const objTopologyEdit = defineObject({
     editType: str(),
     isImmutable: bool(),
     appliedAt: ts(),
-    undoDepth: int(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objMeshAsset = defineObject({
+  apiName: "MeshAsset",
+  displayName: "Mesh Asset",
+  pluralDisplayName: "Mesh Assets",
+  description: "An arbitrary vertex/index mesh uploaded into the WebGPU rendering pipeline, with provenance tracking and format metadata.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    assetName: str(),
+    vertexCount: int(),
+    triangleCount: int(),
+    format: str(),
+    provenanceUri: str(),
+    uploadedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -154,44 +209,24 @@ export const objRenderPipeline = defineObject({
   apiName: "RenderPipeline",
   displayName: "Render Pipeline",
   pluralDisplayName: "Render Pipelines",
-  description: "A rendering pipeline configuration targeting WebGPU-first with WebGL2 fallback, including performance metrics and draw-call strategy.",
+  description: "Configuration for the WebGPU-first / WebGL2-fallback rendering pipeline, including draw-call strategy and performance metrics.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    backend: str(),
+    pipelineName: str(),
     firstSubmissionMs: dbl(),
     p95SubmitMs: dbl(),
-    instanceCount: int(),
-    residentTriangles: int(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objMaterialDefinition = defineObject({
-  apiName: "MaterialDefinition",
-  displayName: "Material Definition",
-  pluralDisplayName: "Material Definitions",
-  description: "A UV/image material definition applied to mesh assets, including texture mapping and shader parameters.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    materialName: str(),
-    uvChannel: int(),
-    imageUri: str(),
-    isProcedural: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    usesInstanceBuffer: bool(),
+    configuredAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -201,7 +236,7 @@ export const objDocumentBundle = defineObject({
   apiName: "DocumentBundle",
   displayName: "Document Bundle",
   pluralDisplayName: "Document Bundles",
-  description: "A self-contained document bundle produced by the kotoba.app build system, published to IPFS with deterministic content-addressing.",
+  description: "A published document bundle containing the self-contained HTML application, with IPFS content-addressing and archive status.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
@@ -209,20 +244,72 @@ export const objDocumentBundle = defineObject({
     entityId: str(),
     bundleCid: str(),
     bundleSizeBytes: int(),
-    webStatus: int(),
+    webStatus: str(),
+    isArchived: bool(),
     publishedAt: ts(),
-    isDeterministic: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const linkProjectContainsMesh = defineLink({
-  apiName: "projectContainsMesh",
+export const objMaterialDefinition = defineObject({
+  apiName: "MaterialDefinition",
+  displayName: "Material Definition",
+  pluralDisplayName: "Material Definitions",
+  description: "UV/image material definition used in the rendering pipeline, supporting non-destructive material application to mesh assets.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    materialName: str(),
+    uvMapUri: str(),
+    isNonDestructive: bool(),
+    roughness: dbl(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const linkProjectContainsTopologyEdit = defineLink({
+  apiName: "projectContainsTopologyEdit",
+  one: {
+    object: objModelingProject,
+    metadata: {
+      apiName: "topologyEdits",
+      displayName: "topologyEdits",
+      pluralDisplayName: "topologyEdits",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objTopologyEdit,
+    metadata: {
+      apiName: "parentProject",
+      displayName: "parentProject",
+      pluralDisplayName: "parentProject",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkProjectReferencesMeshAsset = defineLink({
+  apiName: "projectReferencesMeshAsset",
   one: {
     object: objModelingProject,
     metadata: {
@@ -244,128 +331,132 @@ export const linkProjectContainsMesh = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkMeshHasTopologyEdit = defineLink({
-  apiName: "meshHasTopologyEdit",
+export const linkRenderPipelineServesProject = defineLink({
+  apiName: "renderPipelineServesProject",
   one: {
-    object: objMeshAsset,
-    metadata: {
-      apiName: "topologyEdits",
-      displayName: "topologyEdits",
-      pluralDisplayName: "topologyEdits",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objTopologyEdit,
-    metadata: {
-      apiName: "parentMesh",
-      displayName: "parentMesh",
-      pluralDisplayName: "parentMesh",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "entityId",
-});
-
-export const linkMeshUsesMaterial = defineLink({
-  apiName: "meshUsesMaterial",
-  one: {
-    object: objMeshAsset,
-    metadata: {
-      apiName: "materials",
-      displayName: "materials",
-      pluralDisplayName: "materials",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objMaterialDefinition,
-    metadata: {
-      apiName: "parentMesh",
-      displayName: "parentMesh",
-      pluralDisplayName: "parentMesh",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "entityId",
-});
-
-export const linkProjectUsesRenderPipeline = defineLink({
-  apiName: "projectUsesRenderPipeline",
-  one: {
-    object: objModelingProject,
-    metadata: {
-      apiName: "renderPipelines",
-      displayName: "renderPipelines",
-      pluralDisplayName: "renderPipelines",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
     object: objRenderPipeline,
     metadata: {
-      apiName: "parentProject",
-      displayName: "parentProject",
-      pluralDisplayName: "parentProject",
+      apiName: "servedProjects",
+      displayName: "servedProjects",
+      pluralDisplayName: "servedProjects",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objModelingProject,
+    metadata: {
+      apiName: "servingPipeline",
+      displayName: "servingPipeline",
+      pluralDisplayName: "servingPipeline",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkProjectProducesBundle = defineLink({
-  apiName: "projectProducesBundle",
+export const linkDocumentBundlePublishesProject = defineLink({
+  apiName: "documentBundlePublishesProject",
   one: {
-    object: objModelingProject,
+    object: objDocumentBundle,
     metadata: {
-      apiName: "documentBundles",
-      displayName: "documentBundles",
-      pluralDisplayName: "documentBundles",
+      apiName: "publishedProjects",
+      displayName: "publishedProjects",
+      pluralDisplayName: "publishedProjects",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objDocumentBundle,
+    object: objModelingProject,
     metadata: {
-      apiName: "parentProject",
-      displayName: "parentProject",
-      pluralDisplayName: "parentProject",
+      apiName: "sourceProject",
+      displayName: "sourceProject",
+      pluralDisplayName: "sourceProject",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
+});
+
+export const linkMaterialDefinitionAppliedToMesh = defineLink({
+  apiName: "materialDefinitionAppliedToMesh",
+  one: {
+    object: objMaterialDefinition,
+    metadata: {
+      apiName: "appliedMeshAssets",
+      displayName: "appliedMeshAssets",
+      pluralDisplayName: "appliedMeshAssets",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objMeshAsset,
+    metadata: {
+      apiName: "targetMeshAsset",
+      displayName: "targetMeshAsset",
+      pluralDisplayName: "targetMeshAsset",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "polygonModelingToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "polygonModelingGovernedRecords",
+      displayName: "polygonModelingGovernedRecords",
+      pluralDisplayName: "polygonModelingGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objModelingProject,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "polygonModelingToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "polygonModelingDomainItems",
+      displayName: "polygonModelingDomainItems",
+      pluralDisplayName: "polygonModelingDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objModelingProject,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
 });
 
 export const actionCreateModelingProject = defineCreateObjectAction({
   objectType: objModelingProject,
   apiName: "create-modeling-project",
   displayName: "Create Modeling Project",
-  description: "Initialize a new interactive polygon-modeling project with a blueprint reference and ISIC classification.",
+  description: "Initialize a new interactive polygon-modeling project with a selected rendering backend and scene configuration.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     projectName: reqStr(),
-    blueprintId: reqStr(),
-    isicRev5Code: reqStr(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionUploadMeshAsset = defineCreateObjectAction({
-  objectType: objMeshAsset,
-  apiName: "upload-mesh-asset",
-  displayName: "Upload Mesh Asset",
-  description: "Upload an arbitrary vertex/index mesh into the WebGPU rendering pipeline and register it as a mesh asset.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    meshName: reqStr(),
-    vertexCount: reqInt(),
-    indexCount: reqInt(),
+    renderBackend: reqStr(),
+    undoDepth: reqInt(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -378,7 +469,7 @@ export const actionApplyTopologyEdit = defineCreateObjectAction({
   objectType: objTopologyEdit,
   apiName: "apply-topology-edit",
   displayName: "Apply Topology Edit",
-  description: "Execute an immutable topology edit (BSP Boolean, modifier, or sketch constraint) through kami-engine-modeling.",
+  description: "Execute an immutable topology edit through kami-engine-modeling, enforcing validation digest and execution mode governance.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
@@ -393,15 +484,34 @@ export const actionApplyTopologyEdit = defineCreateObjectAction({
   },
 });
 
+export const actionUploadMeshAsset = defineCreateObjectAction({
+  objectType: objMeshAsset,
+  apiName: "upload-mesh-asset",
+  displayName: "Upload Mesh Asset",
+  description: "Upload an arbitrary vertex/index mesh into the WebGPU rendering pipeline with provenance tracking.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    assetName: reqStr(),
+    vertexCount: reqInt(),
+    triangleCount: reqInt(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
 export const actionConfigureRenderPipeline = defineCreateObjectAction({
   objectType: objRenderPipeline,
   apiName: "configure-render-pipeline",
   displayName: "Configure Render Pipeline",
-  description: "Set up a rendering pipeline with WebGPU-first or WebGL2-fallback backend and record performance metrics.",
+  description: "Set up the WebGPU-first / WebGL2-fallback rendering pipeline with draw-call strategy and performance thresholds.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    backend: reqStr(),
+    pipelineName: reqStr(),
     firstSubmissionMs: reqDbl(),
     p95SubmitMs: reqDbl(),
     egressPermitted: reqBool(),
@@ -416,13 +526,32 @@ export const actionPublishDocumentBundle = defineCreateObjectAction({
   objectType: objDocumentBundle,
   apiName: "publish-document-bundle",
   displayName: "Publish Document Bundle",
-  description: "Build and publish a self-contained document bundle to IPFS with deterministic content-addressing.",
+  description: "Publish a self-contained document bundle to IPFS with content-addressing and archive status tracking.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     bundleCid: reqStr(),
     bundleSizeBytes: reqInt(),
-    webStatus: reqInt(),
+    webStatus: reqStr(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionDefineMaterial = defineCreateObjectAction({
+  objectType: objMaterialDefinition,
+  apiName: "define-material",
+  displayName: "Define Material",
+  description: "Create a UV/image material definition for non-destructive application to mesh assets.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    materialName: reqStr(),
+    uvMapUri: reqStr(),
+    isNonDestructive: reqBool(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

@@ -2,7 +2,6 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { ModelingProject } from './ModelingProject.js';
-import type { TopologyEdit } from './TopologyEdit.js';
 import type { MaterialDefinition } from './MaterialDefinition.js';
 import type {
   PropertyKeys as $PropertyKeys,
@@ -19,32 +18,41 @@ import type {
 
 export namespace MeshAsset {
   export type PropertyKeys =
-    | 'boundingVolumeDiagonal'
+    | 'assetName'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
-    | 'exchangeFormat'
     | 'executionMode'
+    | 'format'
     | 'governanceStatus'
-    | 'indexCount'
-    | 'meshName'
+    | 'ontologyVerificationState'
+    | 'provenanceUri'
+    | 'repositoryAnchorId'
+    | 'triangleCount'
     | 'updatedAt'
+    | 'uploadedAt'
     | 'validationDigest'
     | 'vertexCount';
 
   export interface Links {
-    readonly materials: MaterialDefinition.ObjectSet;
     readonly parentProject: $SingleLinkAccessor<ModelingProject>;
-    readonly topologyEdits: TopologyEdit.ObjectSet;
+    readonly targetMeshAsset: $SingleLinkAccessor<MaterialDefinition>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BoundingVolumeDiagonal'
+     *   display name: 'AssetName'
      */
-    readonly boundingVolumeDiagonal: $PropType['double'] | undefined;
+    readonly assetName: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -66,15 +74,15 @@ export namespace MeshAsset {
     /**
      *   property status: active
      *
-     *   display name: 'ExchangeFormat'
-     */
-    readonly exchangeFormat: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'Format'
+     */
+    readonly format: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -84,21 +92,39 @@ export namespace MeshAsset {
     /**
      *   property status: active
      *
-     *   display name: 'IndexCount'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly indexCount: $PropType['integer'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MeshName'
+     *   display name: 'ProvenanceUri'
      */
-    readonly meshName: $PropType['string'] | undefined;
+    readonly provenanceUri: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TriangleCount'
+     */
+    readonly triangleCount: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'UpdatedAt'
      */
     readonly updatedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'UploadedAt'
+     */
+    readonly uploadedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -141,7 +167,7 @@ export interface MeshAsset extends $ObjectTypeDefinition {
     strictProps: MeshAsset.StrictProps;
     requiredProps: 'entityId';
     apiName: 'MeshAsset';
-    description: 'An arbitrary vertex/index mesh uploaded into the WebGPU rendering pipeline, representing a 3D polygon model.';
+    description: 'An arbitrary vertex/index mesh uploaded into the WebGPU rendering pipeline, with provenance tracking and format metadata.';
     displayName: 'Mesh Asset';
     icon: {
       type: 'blueprint';
@@ -150,15 +176,14 @@ export interface MeshAsset extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      materials: $ObjectMetadata.Link<MaterialDefinition, true>;
       parentProject: $ObjectMetadata.Link<ModelingProject, false>;
-      topologyEdits: $ObjectMetadata.Link<TopologyEdit, true>;
+      targetMeshAsset: $ObjectMetadata.Link<MaterialDefinition, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -167,9 +192,15 @@ export interface MeshAsset extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'BoundingVolumeDiagonal'
+       *   display name: 'AssetName'
        */
-      boundingVolumeDiagonal: $PropertyDef<'double', 'nullable', 'single'>;
+      assetName: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -191,15 +222,15 @@ export interface MeshAsset extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ExchangeFormat'
-       */
-      exchangeFormat: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'Format'
+       */
+      format: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -209,21 +240,39 @@ export interface MeshAsset extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IndexCount'
+       *   display name: 'OntologyVerificationState'
        */
-      indexCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MeshName'
+       *   display name: 'ProvenanceUri'
        */
-      meshName: $PropertyDef<'string', 'nullable', 'single'>;
+      provenanceUri: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TriangleCount'
+       */
+      triangleCount: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'UpdatedAt'
        */
       updatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'UploadedAt'
+       */
+      uploadedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
